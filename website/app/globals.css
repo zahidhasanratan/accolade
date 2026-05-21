@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+html {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.cms-html p {
+  margin-top: 1rem;
+  line-height: 1.75;
+  text-align: justify;
+}
+
+.cms-html p:first-child {
+  margin-top: 0;
+}
+
+.cms-html h2,
+.cms-html h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #1e293b;
+}
+
+.cms-html h2 {
+  font-size: 1.375rem;
+}
+
+.cms-html ul,
+.cms-html ol {
+  margin-top: 1rem;
+  padding-left: 1.75rem;
+  list-style-position: outside;
+}
+
+.cms-html ul {
+  list-style-type: disc;
+}
+
+.cms-html ol {
+  list-style-type: decimal;
+}
+
+.cms-html ul ul {
+  list-style-type: circle;
+}
+
+.cms-html ul ul ul {
+  list-style-type: square;
+}
+
+.cms-html li {
+  display: list-item;
+  margin-top: 0.35rem;
+  padding-left: 0.25rem;
+}
+
+.cms-html li::marker {
+  color: #334155;
+}
+
+.cms-html a {
+  color: #f39c12;
+  text-decoration: underline;
+}
+
+.cms-html img {
+  margin-top: 1rem;
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+}

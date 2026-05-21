@@ -1,0 +1,4 @@
+
+/training-calendar
+/training-certificate-verify
+/certificate-verify
