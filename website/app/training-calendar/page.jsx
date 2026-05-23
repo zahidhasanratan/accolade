@@ -56,7 +56,9 @@ export default async function TrainingCalendar() {
                     trainingCourses.map((row, index) => (
                       <tr
                         key={row.slug || row.id || index}
-                        className="border-b border-slate-200 transition hover:bg-[#f6fbf8]"
+                        className={`border-b border-slate-200 transition hover:bg-[#d4edda] ${
+                          index % 2 === 0 ? "bg-white" : "bg-[#dcefe3]"
+                        }`}
                       >
                         <td className="border-r border-slate-200 px-4 py-4 text-center font-bold text-slate-900">
                           {index + 1}

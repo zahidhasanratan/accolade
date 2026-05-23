@@ -175,15 +175,36 @@ export async function fetchMyTrainingRegistrations() {
   };
 }
 
-export async function submitTrainingRegistration(payload) {
+export async function submitTrainingRegistration(payload, idDocumentFile = null) {
   try {
-    const { response, data } = await authRequest("/api/training-registrations", {
-      method: "POST",
-      body: JSON.stringify({
-        ...payload,
-        training_course_id: Number(payload.training_course_id),
-      }),
+    const token = getAuthToken();
+    const formData = new FormData();
+
+    formData.append("training_course_id", String(Number(payload.training_course_id)));
+
+    Object.entries(payload).forEach(([key, value]) => {
+      if (key === "training_course_id") return;
+      if (value !== undefined && value !== null && value !== "") {
+        formData.append(key, value);
+      }
     });
+
+    if (idDocumentFile) {
+      formData.append("id_document", idDocumentFile);
+    }
+
+    const headers = { Accept: "application/json" };
+    if (token) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+
+    const response = await fetch(`${API_BASE}/api/training-registrations`, {
+      method: "POST",
+      headers,
+      body: formData,
+    });
+
+    const data = await response.json().catch(() => ({}));
 
     if (response.ok || response.status === 201) {
       return {

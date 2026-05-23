@@ -54,6 +54,7 @@ export default function TrainingRegistrationForm({
   const [submitted, setSubmitted] = useState(false);
   const [successMessage, setSuccessMessage] = useState("");
   const [errors, setErrors] = useState({});
+  const [idDocument, setIdDocument] = useState(null);
   const [submitting, setSubmitting] = useState(false);
   const [form, setForm] = useState(emptyForm);
 
@@ -146,10 +147,13 @@ export default function TrainingRegistrationForm({
     setErrors({});
 
     try {
-      const result = await submitTrainingRegistration({
-        training_course_id: courseId,
-        ...form,
-      });
+      const result = await submitTrainingRegistration(
+        {
+          training_course_id: courseId,
+          ...form,
+        },
+        idDocument
+      );
 
       if (result.unauthorized) {
         setSubmitted(false);
@@ -168,6 +172,7 @@ export default function TrainingRegistrationForm({
           "Thank you. Your registration request has been received.";
         setSuccessMessage(message);
         setSubmitted(true);
+        setIdDocument(null);
         window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -464,6 +469,39 @@ export default function TrainingRegistrationForm({
                       className={fieldClass}
                     />
                     {errorText("iso_training_notes")}
+                  </div>
+
+                  <div>
+                    <label htmlFor="id_document" className={labelClass}>
+                      NID / Passport / Driving Licence / Student ID
+                    </label>
+                    <input
+                      id="id_document"
+                      type="file"
+                      name="id_document"
+                      accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+                      onChange={(event) => {
+                        const file = event.target.files?.[0] || null;
+                        setIdDocument(file);
+                        if (errors.id_document) {
+                          setErrors((prev) => {
+                            const next = { ...prev };
+                            delete next.id_document;
+                            return next;
+                          });
+                        }
+                      }}
+                      className={`${fieldClass} cursor-pointer file:mr-3 file:cursor-pointer file:rounded-md file:border-0 file:bg-[#008b3e] file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white hover:file:bg-[#006f32]`}
+                    />
+                    <p className="mt-1.5 text-xs text-slate-500">
+                      Optional. Upload a scan or photo (JPG, PNG, WEBP, or PDF, max 5 MB).
+                    </p>
+                    {idDocument ? (
+                      <p className="mt-1 text-xs font-medium text-[#008b3e]">
+                        Selected: {idDocument.name}
+                      </p>
+                    ) : null}
+                    {errorText("id_document")}
                   </div>
 
                   <button
